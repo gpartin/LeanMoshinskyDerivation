@@ -230,5 +230,23 @@ theorem aperture_intensity_tendsto_quarter {t : ℝ} (ht : 0 < t) :
   exact ((continuous_norm.pow 2).continuousAt (x := edgeLimit t)).tendsto.comp
     (aperture_edge_tendsto_limit ht)
 
+/-- Quantified error from a rear edge at finite width. The bound follows
+by sending the far endpoint to infinity in the uniform tail estimate. -/
+theorem aperture_edge_width_error {t width : ℝ} (ht : 0 < t) (hw : 0 < width) :
+    ‖apertureProfile t width 0 - edgeLimit t‖ ≤
+      (‖gaussianScale (imaginaryParameter t)‖ * (4*t)) / width := by
+  let F (y : ℝ) := gaussianScale (imaginaryParameter t) * chirp (edgeParameter t 0) y
+  have hF : Continuous F := by unfold F chirp; fun_prop
+  have hform (w : ℝ) : apertureProfile t w 0 = ∫ y in (0 : ℝ)..w, F y := by
+    unfold apertureProfile F
+    simp_rw [← edge_integrand ht 0]
+    simp
+  rw [norm_sub_rev]
+  refine le_of_tendsto ((aperture_edge_tendsto_limit ht).sub_const _).norm ?_
+  filter_upwards [eventually_ge_atTop width] with v hv
+  rw [hform v, hform width, ← intervalIntegral.integral_add_adjacent_intervals
+    (hF.intervalIntegrable _ _) (hF.intervalIntegrable _ _), add_sub_cancel_left]
+  exact edge_tail_uniform ht hw hv le_rfl
+
 end
 end Moshinsky

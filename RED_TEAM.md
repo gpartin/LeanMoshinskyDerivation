@@ -31,3 +31,20 @@
 
 The owner audit builds every production module and checks transitive
 axioms against the standard Lean foundations. No simulations are used.
+
+## Moving-beam and uniform-window checks
+
+- The moving carrier is in the initial field. Its Fourier shift follows
+  by multiplying the aperture profile by the plane phase inside the
+  transform. The comparison does not apply a moving potential.
+- The sign comes from the positive time-phase convention. The spatial
+  phase exp(-i p x) yields the coordinate x - 2tp. The intensity comparison
+  removes the carrier phase through its unit norm.
+- Uniform damping uses a compact interval bounded away from time zero.
+  The spectral tail is bounded using the integrable prepared spectrum
+  alone. The frequency mesh and native floor-tick and detector-rounding
+  errors are then selected before choosing the observation.
+- The packet is one fixed spectrum per target window and tolerance,
+  sampled on finer grids. The quarter benchmark is a bound covering
+  the moving front on the selected positive-time interval. Finite
+  aperture width and lattice spacing have explicit roles in the error.

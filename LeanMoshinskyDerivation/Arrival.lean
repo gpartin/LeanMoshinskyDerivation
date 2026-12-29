@@ -91,7 +91,8 @@ theorem fourier_window_tendsto_damped {d width : ℝ} (hd : 0 < d) (hw : 0 ≤ w
     exact Filter.Eventually.of_forall fun k => by rw [norm_mul, oscillator_norm, mul_one]
   exact intervalIntegral_tendsto_integral hf tendsto_neg_atTop_atBot tendsto_id
 
-private theorem symmetric_nodes {R : ℝ} (hR : 0 < R) {M : ℕ} (hM : 0 < M) :
+/-- A positive symmetric frequency window partitions into uniform signed cells. -/
+theorem symmetric_nodes {R : ℝ} (hR : 0 < R) {M : ℕ} (hM : 0 < M) :
     let step := R / M
     let origin := -(M : ℤ)
     node step origin 0 = -R ∧ node step origin (2*M) = R ∧

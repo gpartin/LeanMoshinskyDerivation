@@ -34,3 +34,12 @@ run_cmd do
 #print axioms Moshinsky.aperture_intensity_tendsto_quarter
 #print axioms Moshinsky.shutter_native_action_step
 #print axioms Moshinsky.native_shutter_quarter_intensity
+#check MeasureTheory.integral_add_right_eq_self
+#check IsCompact.uniformContinuousOn_of_continuous
+#check C19Talbot.nativeEnvelope_converges
+#print axioms Moshinsky.movingAperture_translation
+#print axioms Moshinsky.moving_front_quarter
+#print axioms Moshinsky.movingSpectrum_shift
+#print axioms Moshinsky.moving_damping_uniform
+#print axioms Moshinsky.native_moving_shutter_uniform
+#print axioms Moshinsky.native_moving_front_quarter_uniform

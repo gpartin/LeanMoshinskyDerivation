@@ -29,3 +29,23 @@ Framework lock SHA-256:
 aa0c54a4adb7a4cc34732a7f4ed6f0c84dc24c1792cdfc629b66cb1da963bc76.
 The preflight indexed 42 local checkouts. The public discovery index was
 unavailable. The LeanPool project catalog was checked separately.
+
+## Moving incident carrier and a single prepared packet
+
+The baseline at 797cd255f24681fb258b36e23009d75c4446b748 treats a zero-momentum
+carrier and chooses the frequency preparation after each observation is
+specified. Keep all dependency pins above. The existing aperture Fresnel
+formula and hard-edge quarter limit supply the zero-carrier comparison.
+Reuse the same Talbot action derivative, uniform bounded-slow-time envelope
+estimate, finite-cell norm bound, and detector rounding estimate. The
+Madelung boost uses a coupled Choquard profile and cannot serve as a proof
+of the free shutter identity.
+
+First derive the shifted spectrum from the incident phase, then prove the
+translation and phase factor by direct comparison of the quadratic exponents.
+Carry the prior hard-edge limit to the moving front. Next move the preparation
+quantifiers ahead of time and position. Uniformly bound Gaussian damping on a
+compact positive-time window, bound the Fourier tail independently of the
+observation, and use the same finite mode list for all detector samples.
+The work concerns the free transverse first variation, with a stable native
+step fixed and no new force or simulation.
