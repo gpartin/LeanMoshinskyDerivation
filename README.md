@@ -51,3 +51,5 @@ and grid threshold once for a specified aperture, carrier, time interval,
 detector region and tolerance. Time and position vary only in the readout.
 The front theorem permits sufficiently wide finite apertures and controls
 the intensity along the entire front within the chosen time interval.
+
+> [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
