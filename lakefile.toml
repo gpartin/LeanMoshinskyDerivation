@@ -7,9 +7,9 @@ name = "LeanMoshinskyDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanTalbotDerivation"
 git = "https://github.com/gpartin/LeanTalbotDerivation.git"
-rev = "6d3ee0b321837ca62d55d0a56299808ad84d7687"
+rev = "6029603589032cb3c6d90abe6fb15836e8b47636"
