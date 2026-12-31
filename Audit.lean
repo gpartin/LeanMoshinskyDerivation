@@ -43,3 +43,11 @@ run_cmd do
 #print axioms Moshinsky.moving_damping_uniform
 #print axioms Moshinsky.native_moving_shutter_uniform
 #print axioms Moshinsky.native_moving_front_quarter_uniform
+
+#check TauCeti.hasDerivAt_fresnelC
+#check TauCeti.hasDerivAt_fresnelS
+#print axioms Moshinsky.fresnelArc_eq_tauCeti
+#print axioms Moshinsky.apertureProfile_eq_tauCeti
+#print axioms Moshinsky.native_finite_shutter_tauCeti
+#print axioms Moshinsky.native_moving_shutter_tauCeti
+#print axioms Moshinsky.aperture_tauCeti_exists_positive_ne_zero

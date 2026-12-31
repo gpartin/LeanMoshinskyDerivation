@@ -49,3 +49,29 @@ compact positive-time window, bound the Fourier tail independently of the
 observation, and use the same finite mode list for all detector samples.
 The work concerns the free transverse first variation, with a stable native
 step fixed and no new force or simulation.
+
+## Independent Fresnel endpoint pilot, Lean 4.37.0
+
+Current exact maintenance pins (the historical values above remain the
+original proof record): C19Core `0604380407f4bf6806e378802ae226bcc0826383`,
+LeanTalbotDerivation `1ff10d20360f9b26996eded7651bb37e2ed1c18b`, Mathlib
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The independently authored
+Tau Ceti Fresnel library is pinned at `8da081f38942c3b2b4930ac863f772106d6ef9d8`;
+its Mathlib and all transitive dependency revisions agree with the existing
+owner lock. Tau Ceti defines C and S as entire functions and proves their
+derivatives in `TauCeti.Analysis.SpecialFunctions.Erf.Fresnel.Basic`.
+
+The exact derivative of the normalized independent C/S primitive is the
+negative-chirp kernel already selected by the native action. Integration
+between arbitrary signed real endpoints gives the arc identity. Compose the
+existing finite and moving shutter readout bounds with the exact imported
+formula; no native proof, action, or other lock revision is changed. A
+strictly positive aperture has a nonzero target, not merely an empty or
+constant case. `verify.py` builds the public root and audits all production
+declarations, including the added module.
+
+The local discovery tool was blocked by an absent separately registered
+runtime checkout and an owner preflight Talbot revision mismatch. Exact
+prior owner source, imported dependency source, and archived scope were
+inspected directly; the authoritative build is the pinned owner CI, not a
+new local dependency cache.

@@ -27,7 +27,7 @@ holds in the widening limit and also follows independently using Gaussian
 apodization of the incident half-line. The proof connects those two
 limits with a uniform oscillatory tail estimate.
 
-Run `python -X utf8 verify.py` using Lean 4.36.0. See
+Run `python -X utf8 verify.py` using Lean 4.37.0. See
 [stages and provider pins](STAGES.md) and [red-team review](RED_TEAM.md).
 
 Classical reference: [M. Moshinsky, Diffraction in Time (1952)](https://doi.org/10.1103/PhysRev.88.625).
@@ -53,3 +53,28 @@ The front theorem permits sufficiently wide finite apertures and controls
 the intensity along the entire front within the chosen time interval.
 
 > [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Independent Fresnel library endpoint (Lean 4.37.0)
+
+The final readouts now derive Tau Ceti's independently implemented complex
+Fresnel functions `fresnelC` and `fresnelS` (pin
+`8da081f38942c3b2b4930ac863f772106d6ef9d8`). The standard argument is
+scaled by sqrt(2/pi), and the compensating amplitude is sqrt(pi/2).
+These are derived exactly by the imported derivative theorems and the
+fundamental theorem of calculus, including negative and reversed endpoints.
+No target Fresnel equality is assumed. The unchanged native shutter theorem
+then supplies an actual finite-packet committed-tick approximation to this
+external target; the moving-window result uses the same fixed preparation.
+
+| Result | Lean declaration |
+| --- | --- |
+| Exact oriented native arc in standard C/S functions | `Moshinsky.fresnelArc_eq_tauCeti` |
+| Finite aperture with the exact native Gaussian prefactor | `Moshinsky.apertureProfile_eq_tauCeti` |
+| Actual native tick readout approaching the external functions | `Moshinsky.native_finite_shutter_tauCeti` |
+| Uniform moving native readout approaching the external functions | `Moshinsky.native_moving_shutter_tauCeti` |
+| Some strictly positive aperture has a nonzero target | `Moshinsky.aperture_tauCeti_exists_positive_ne_zero` |
+
+The old action, native proof chain, and all other dependency pins are
+unchanged. This is a mathematical library-to-model bridge under the original
+free transverse first-variation and stable-step assumptions, not evidence
+of a physical material shutter or nonlinear beam.
