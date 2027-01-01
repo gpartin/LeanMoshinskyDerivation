@@ -75,3 +75,28 @@ runtime checkout and an owner preflight Talbot revision mismatch. Exact
 prior owner source, imported dependency source, and archived scope were
 inspected directly; the authoritative build is the pinned owner CI, not a
 new local dependency cache.
+
+
+## Accepted LeanPool scope clarification (2027-01-01 UTC)
+
+[PR #1809](https://github.com/LeanPool/lean-pool/pull/1809) merged at
+`2e8b4790115ab4a8a46f91c39c5d3d489fef1ff3`, from exact owner proof source
+`021f80f4ee09cf002152bd35468110eed6839964`. Its final maintainer changes
+`473e8ed3456301f992c33d7e5e82df408ea37945` and
+`e37a1780af91b53d33c7fa00bb01e64207327df2` changed only the project and
+formalization YAML, not any Lean theorem, dependency, or action. The
+[accepted thirteen-result card](https://github.com/LeanPool/lean-pool/blob/2e8b4790115ab4a8a46f91c39c5d3d489fef1ff3/LeanPool/projects/diffraction-in-time.yaml)
+is the exact reference for the public finite and moving claims.
+
+The finite native approximation fixes a stable timestep, positive time,
+nonnegative width, detector position and positive tolerance before choosing
+the preparation; the bound is for all sufficiently fine grids. The moving
+comparison fixes the incident carrier, width, positive lower time and
+tolerance, then one preparation works throughout the specified time and
+detector windows. The envelope removes the common zero-mode phase while
+the moving comparison retains the incident phase. Neither `T ≥ t0` nor
+`X ≥ 0` is an assumption in every relevant theorem: the corresponding
+empty window has no observations. The moving-front intensity result is
+for each sufficiently large width, a preparation chosen for that width,
+and times in the given interval. The previously archived manuscript and
+DOI 10.5281/zenodo.25854729 remain unchanged by this scope clarification.

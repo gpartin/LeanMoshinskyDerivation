@@ -3,18 +3,19 @@
 This Lean project derives Moshinsky's finite-aperture Fresnel field in
 the free transverse first variation of the unchanged V40.5 action.
 A unit-amplitude zero-momentum packet is prepared using the spectrum of
-the illuminated interval behind the shutter. The measured intensity at
-the edge approaches one quarter as the rear edge recedes.
+the illuminated interval behind the shutter. The carrier-removed envelope intensity at the edge approaches one quarter
+as the rear edge recedes at positive time. Intensity is the squared
+magnitude of that readout, not an independently modeled detector.
 
 | Result | Lean declaration |
 | --- | --- |
 | Fresnel fundamental solution from the Gaussian-regulated Fourier phase | `Moshinsky.spectralKernel_tendsto_fresnel` |
-| Finite aperture field in terms of its two Fresnel endpoints | `Moshinsky.apertureProfile_eq_fresnelArc` |
-| Fourier transform of the prepared aperture gives that field as damping vanishes | `Moshinsky.dampedAperture_tendsto_profile` |
+| Finite aperture field at positive time in terms of its two Fresnel endpoints | `Moshinsky.apertureProfile_eq_fresnelArc` |
+| At positive time and nonnegative width, removing damping recovers the finite Fresnel field | `Moshinsky.dampedAperture_tendsto_profile` |
 | Both tangent field updates come from the native action | `Moshinsky.shutter_native_action_step` |
-| Finite aperture profile can be measured at actual C19 ticks | `Moshinsky.native_finite_shutter_fresnel` |
-| Undamped finite-aperture widening gives quarter intensity | `Moshinsky.aperture_intensity_tendsto_quarter` |
-| Native tick readout approaches the same benchmark | `Moshinsky.native_shutter_quarter_intensity` |
+| Under `StableBand h`, positive time, nonnegative width and positive tolerance, a prepared envelope approaches the finite Fresnel profile at native ticks on all sufficiently fine grids | `Moshinsky.native_finite_shutter_fresnel` |
+| At positive time, undamped finite-aperture widening gives quarter intensity | `Moshinsky.aperture_intensity_tendsto_quarter` |
+| Under `StableBand h` at positive time, each sufficiently large width admits a prepared native edge envelope within tolerance of quarter intensity | `Moshinsky.native_shutter_quarter_intensity` |
 
 The Fourier coefficients come from integrals over frequency cells, with the
 dispersion and tick-floor errors inherited from the Talbot proofs. The
@@ -41,14 +42,18 @@ unit-modulus carrier phase. Reversing p reverses the front's motion.
 
 | Result | Lean declaration |
 | --- | --- |
-| Exact moving Fresnel profile and phase | `Moshinsky.movingAperture_translation` |
+| At positive time, exact shifted stationary Fresnel profile times a unit incident phase | `Moshinsky.movingAperture_translation` |
 | Moving incident spectrum derived from the modulated initial aperture | `Moshinsky.movingSpectrum_shift` |
-| One native specification for the full position and time window | `Moshinsky.native_moving_shutter_uniform` |
-| One native preparation gives quarter intensity along the moving front | `Moshinsky.native_moving_front_quarter_uniform` |
+| Under `StableBand h`, positive `t0` and nonnegative width, one preparation per tolerance uniformly approximates the moving profile on `t ∈ [t0,T]` and `|x| ≤ X` | `Moshinsky.native_moving_shutter_uniform` |
+| Under `StableBand h` and positive `t0`, each sufficiently large width admits a preparation approximating quarter intensity along `x=2tp` on `[t0,T]` | `Moshinsky.native_moving_front_quarter_uniform` |
 
 The window theorem chooses a damping parameter, cutoff, frequency mesh,
 and grid threshold once for a specified aperture, carrier, time interval,
-detector region and tolerance. Time and position vary only in the readout.
+detector region and tolerance. Time and position vary only in the readout. The free first-variation readout
+removes the common zero-mode carrier phase; the moving Fresnel target still
+retains its incident phase. The theorems permit `T < t0` or `X < 0`: when
+the relevant time or detector window is empty, there are no observations to
+bound. These are not additional hypotheses on the accepted theorems.
 The front theorem permits sufficiently wide finite apertures and controls
 the intensity along the entire front within the chosen time interval.
 
@@ -69,10 +74,10 @@ external target; the moving-window result uses the same fixed preparation.
 | Result | Lean declaration |
 | --- | --- |
 | Exact oriented native arc in standard C/S functions | `Moshinsky.fresnelArc_eq_tauCeti` |
-| Finite aperture with the exact native Gaussian prefactor | `Moshinsky.apertureProfile_eq_tauCeti` |
-| Actual native tick readout approaching the external functions | `Moshinsky.native_finite_shutter_tauCeti` |
-| Uniform moving native readout approaching the external functions | `Moshinsky.native_moving_shutter_tauCeti` |
-| Some strictly positive aperture has a nonzero target | `Moshinsky.aperture_tauCeti_exists_positive_ne_zero` |
+| At positive time, finite aperture with the exact native Gaussian prefactor | `Moshinsky.apertureProfile_eq_tauCeti` |
+| Under `StableBand h`, positive time, nonnegative width and positive tolerance, one prepared carrier-removed native envelope approaches external C/S at integer ticks on all sufficiently fine grids | `Moshinsky.native_finite_shutter_tauCeti` |
+| Under `StableBand h`, positive `t0` and nonnegative width, one preparation per tolerance uniformly approximates external C/S on `[t0,T]`, `|x| ≤ X`, retaining the moving target incident phase and allowing empty windows | `Moshinsky.native_moving_shutter_tauCeti` |
+| At positive time, some strictly positive aperture has a nonzero target | `Moshinsky.aperture_tauCeti_exists_positive_ne_zero` |
 
 The old action, native proof chain, and all other dependency pins are
 unchanged. This is a mathematical library-to-model bridge under the original
@@ -85,4 +90,4 @@ of a physical material shutter or nonlinear beam.
 [Concept DOI](https://doi.org/10.5281/zenodo.25854728) |
 [Archived manuscript, figure, citation and checksums](paper/README.md).
 
-The manuscript identifies the finite native shutter and uniform moving-aperture readout, including the independent pinned Tau Ceti Fresnel endpoint, and states the underlying assumptions and limitations. The immutable proof source is 021f80f4ee09cf002152bd35468110eed6839964; the [owner proof audit](https://github.com/gpartin/LeanMoshinskyDerivation/actions/runs/53057757555) passed. [LeanPool PR #1809](https://github.com/LeanPool/lean-pool/pull/1809) was open at manuscript preparation. Code remains MIT-licensed; manuscript and graphic are CC BY-NC-ND 4.0.
+The manuscript identifies the finite native shutter and uniform moving-aperture readout, including the independent pinned Tau Ceti Fresnel endpoint, and states the underlying assumptions and limitations. The immutable proof source is 021f80f4ee09cf002152bd35468110eed6839964; the [owner proof audit](https://github.com/gpartin/LeanMoshinskyDerivation/actions/runs/53057757555) passed. [LeanPool PR #1809](https://github.com/LeanPool/lean-pool/pull/1809) was open at manuscript preparation and is now merged (2027-01-01 UTC). The [accepted project card](https://github.com/LeanPool/lean-pool/blob/2e8b4790115ab4a8a46f91c39c5d3d489fef1ff3/LeanPool/projects/diffraction-in-time.yaml) documents thirteen declarations and the exact stable-band, phase-readout and possibly empty-window scope. Maintainer commits 473e8ed3456301f992c33d7e5e82df408ea37945 and e37a1780af91b53d33c7fa00bb01e64207327df2 changed only project metadata, not Lean source. The immutable preprint remains the original v1.0; this is documentation parity, not a new research result. Code remains MIT-licensed; manuscript and graphic are CC BY-NC-ND 4.0.
