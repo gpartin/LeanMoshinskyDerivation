@@ -1,0 +1,16 @@
+{
+  "id": 25854729,
+  "doi": "10.5281/zenodo.25854729",
+  "title": "Diffraction in time from a reciprocal cubic lattice: independently defined Fresnel endpoints and uniform moving-aperture readouts in Lean 4",
+  "repo": "LeanMoshinskyDerivation",
+  "files": {
+    "Moshinsky-v1.pdf": "806491864bc6124b4c690c14ae20c8a2",
+    "Moshinsky-v1.md": "e9efbad23cd83cbf8db7fd6a0ebe584b",
+    "moshinsky-fresnel-aperture.png": "2a5a2e0a3e3490cd69927a3e57c279e7"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25854729",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25854728",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
