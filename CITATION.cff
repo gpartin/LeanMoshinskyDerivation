@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+title: "Diffraction in time from a reciprocal cubic lattice"
+authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: "https://orcid.org/0009-0004-0327-6528"
+repository-code: "https://github.com/gpartin/LeanMoshinskyDerivation"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Diffraction in time from a reciprocal cubic lattice: independently defined Fresnel endpoints and uniform moving-aperture readouts in Lean 4"
+  authors:
+    - family-names: Partin
+      given-names: Greg D.
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25854729"

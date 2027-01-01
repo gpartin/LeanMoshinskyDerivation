@@ -78,3 +78,11 @@ The old action, native proof chain, and all other dependency pins are
 unchanged. This is a mathematical library-to-model bridge under the original
 free transverse first-variation and stable-step assumptions, not evidence
 of a physical material shutter or nonlinear beam.
+
+## Research preprint and reproducibility
+
+[Version 1.0 preprint (DOI 10.5281/zenodo.25854729)](https://doi.org/10.5281/zenodo.25854729) |
+[Concept DOI](https://doi.org/10.5281/zenodo.25854728) |
+[Archived manuscript, figure, citation and checksums](paper/README.md).
+
+The manuscript identifies the finite native shutter and uniform moving-aperture readout, including the independent pinned Tau Ceti Fresnel endpoint, and states the underlying assumptions and limitations. The immutable proof source is 021f80f4ee09cf002152bd35468110eed6839964; the [owner proof audit](https://github.com/gpartin/LeanMoshinskyDerivation/actions/runs/53057757555) passed. [LeanPool PR #1809](https://github.com/LeanPool/lean-pool/pull/1809) was open at manuscript preparation. Code remains MIT-licensed; manuscript and graphic are CC BY-NC-ND 4.0.
