@@ -39,7 +39,10 @@ axioms against the standard Lean foundations. No simulations are used.
   transform. The comparison does not apply a moving potential.
 - The sign comes from the positive time-phase convention. The spatial
   phase exp(-i p x) yields the coordinate x - 2tp. The intensity comparison
-  removes the carrier phase through its unit norm.
+  removes the incident carrier phase through its unit norm when taking
+  intensity, but the moving complex-amplitude target retains the incident
+  phase. The native envelope removes a different phase: the common
+  zero-mode carrier.
 - Uniform damping uses a compact interval bounded away from time zero.
   The spectral tail is bounded using the integrable prepared spectrum
   alone. The frequency mesh and native floor-tick and detector-rounding
@@ -48,3 +51,8 @@ axioms against the standard Lean foundations. No simulations are used.
   sampled on finer grids. The quarter benchmark is a bound covering
   the moving front on the selected positive-time interval. Finite
   aperture width and lattice spacing have explicit roles in the error.
+- The moving theorems assume a stable timestep and positive lower time;
+  the uniform-amplitude results also assume nonnegative width. If
+  `T < t0` or `X < 0`, the relevant observation window is empty. The
+  front theorem has no observations when `T < t0`. These conditions
+  are not silently strengthened into theorem hypotheses.
